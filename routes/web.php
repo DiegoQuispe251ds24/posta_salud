@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\PacienteController;
 use App\Http\Controllers\PersonalMedicoController;
 use App\Http\Controllers\SesionController;
@@ -29,6 +30,9 @@ Route::middleware('auth')->group(function () {
         Route::patch('personal-medico/{personalMedico}/estado',
             [PersonalMedicoController::class, 'cambiarEstado'])
             ->name('personal-medico.estado');
+        Route::resource('usuarios', UsuarioController::class)
+         ->parameters(['usuarios' => 'usuario'])
+         ->except(['show']);
     });
 
     // Administrador y recepción
