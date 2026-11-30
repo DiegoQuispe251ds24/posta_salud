@@ -27,3 +27,26 @@ Comando: php artisan migrate:fresh --seed
 | admin@posta.test      | administrador   | password   |
 | medico@posta.test     | personal_medico | password   |
 | recepcion@posta.test  | recepcion       | password   |
+
+
+
+## Cuentas de prueba (Guía 05)
+
+Contraseña para todas las cuentas sembradas: `password`
+
+| Rol | Correo electrónico | Acceso |
+|-----|--------------------|--------|
+| Administrador | `admin@posta.test` | Control total (pacientes, personal médico y usuarios) |
+| Personal médico | `medico@posta.test` | Consulta de pacientes |
+| Recepción | `recepcion@posta.test` | Consulta, registro y edición de pacientes |
+
+## Matriz de permisos por rol
+
+| Acción | Administrador | Personal médico | Recepción | RF |
+|--------|---------------|-----------------|-----------|----|
+| Iniciar y cerrar sesión | ✔ | ✔ | ✔ | RF01 |
+| Listar y ver pacientes | ✔ | ✔ | ✔ | RF05 |
+| Registrar y editar pacientes | ✔ | ✖ | ✔ | RF04, RF06 |
+| Eliminar pacientes | ✔ | ✖ | ✖ | RF07 |
+| Gestionar personal médico | ✔ | ✖ | ✖ | RF08, RF09 |
+| Gestionar usuarios y roles | ✔ | ✖ | ✖ | RF02 |
